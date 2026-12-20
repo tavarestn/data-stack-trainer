@@ -17,7 +17,7 @@ sistema real, com os defeitos que um sistema real tem.
 
 | Parte | O que é |
 |---|---|
-| [**Quiz**](docs/index.html) | 55 perguntas de múltipla escolha em 7 temas (Fundamentos, Snowflake, SQL, dbt, Superset, Lightdash e Compliance), com explicação de cada resposta, sequência de acertos e revisão dos erros. Um arquivo HTML, sem servidor |
+| [**Quiz**](https://tavarestn.github.io/data-stack-trainer/) | 55 perguntas de múltipla escolha em 7 temas (Fundamentos, Snowflake, SQL, dbt, Superset, Lightdash e Compliance), com explicação de cada resposta, sequência de acertos e revisão dos erros. Um arquivo HTML, sem servidor |
 | [**Base fictícia**](data/generate.py) | 2.000 casos de KYC, 6,6 mil eventos e 12 analistas, inventados. Com defeitos de propósito: duplicatas na carga, textos com maiúsculas misturadas, datas como texto, valores vazios |
 | [**Projeto dbt**](dbt/) | Sources, staging (limpeza), marts (`fct_kyc_cases`, `dim_analysts`), 13 testes de dados e as métricas no formato do Lightdash. Roda no DuckDB, sem precisar de conta em nada |
 | [**Exercícios de SQL**](exercicios/) | 10 exercícios, do `GROUP BY` ao teste de controle com `LEFT JOIN`, com nota sobre a diferença para o Snowflake e um corretor automático |
@@ -25,7 +25,7 @@ sistema real, com os defeitos que um sistema real tem.
 
 ## Como começar
 
-**Só o quiz:** abra [`docs/index.html`](docs/index.html) no navegador. Seu progresso fica salvo nele.
+**Só o quiz:** jogue direto em **[tavarestn.github.io/data-stack-trainer](https://tavarestn.github.io/data-stack-trainer/)**, no computador ou no celular. Seu progresso fica salvo no navegador.
 
 **A prática completa:**
 
