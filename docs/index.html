@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino de dados · SQL, Snowflake, dbt, Superset e Lightdash</title>
+<meta name="description" content="Quiz de múltipla escolha para aprender SQL, Snowflake, dbt, Superset e Lightdash, uma pergunta por vez, com explicação simples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f2f2ef);--mute:light-dark(#5c5c58,#a9a9a3);--con:light-dark(#d8d8d4,#2c2c2a);--card:light-dark(#f4f4f1,#232321);--y:#ffe600;--bad:light-dark(#c8302c,#ff6b66);--ok:light-dark(#0d7a3e,#4fd68a)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--con);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+a{color:inherit}
+header{background:var(--con)}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:800;margin:0}
+.sub{color:var(--mute);margin:6px 0 0}
+.stats{display:flex;gap:18px}
+.stat b{display:block;font-size:26px;line-height:1;font-weight:800}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.hot b{background:var(--y);color:#111;padding:2px 6px;border-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--ink);background:transparent;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip.rev{border-style:dashed}
+main .wrap{display:grid;gap:18px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.tag{background:var(--ink);color:var(--bg);padding:3px 10px;border-radius:4px;font-weight:700;font-size:13px}
+.bar{height:10px;background:var(--con);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.q{font-size:clamp(21px,3.6vw,28px);line-height:1.25;font-weight:700;margin:4px 0 0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;min-height:56px;padding:10px 14px;border:2px solid var(--con);border-bottom-width:4px;border-radius:12px;background:var(--bg);font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .k{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;border:2px solid currentColor;font-weight:800;font-size:15px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.right .k{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.opt.dim{opacity:.55}
+.fb{border-radius:12px;padding:16px 18px;background:var(--card);border-left:6px solid var(--ink)}
+.fb.good{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.fb h3{margin:0 0 6px;font-size:20px}
+.fb.good h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}
+.fb p{margin:6px 0}
+.ans{font-weight:700}
+.next{justify-self:end;min-height:52px;padding:0 28px;border:0;border-radius:12px;background:var(--y);color:#111;font-weight:800;font-size:17px;box-shadow:0 4px 0 #b8a500}
+.hint{font-size:13px;color:var(--mute);margin:0}
+.done{text-align:center;padding:24px 0}
+.done b{font-size:56px;line-height:1;display:block}
+.prog h2{font-size:24px;margin:0 0 14px;line-height:1.1}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;font-size:15px}
+.row .bar{height:14px}.row .bar i{background:var(--y)}
+.row em{font-style:normal;color:var(--mute);text-align:right;font-size:14px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px;font-size:14px;color:var(--mute)}
+.link{background:none;border:0;text-decoration:underline;color:var(--mute);min-height:44px;padding:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Treino de dados</h1>
+        <p class="sub">SQL, Snowflake, dbt, Superset e Lightdash, uma pergunta por vez.</p>
+      </div>
+      <div class="stats">
+        <div class="stat" id="stStreak"><b id="streak">0</b><span>sequência</span></div>
+        <div class="stat"><b id="xp">0</b><span>pontos</span></div>
+        <div class="stat"><b id="best">0</b><span>recorde</span></div>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Escolha o tema"></div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap" id="stage">
+    <div class="meta"><span class="tag" id="qTopic"></span><span id="qCount"></span></div>
+    <div class="bar"><i id="prog" style="width:0%"></i></div>
+    <p class="q" id="qText"></p>
+    <div class="opts" id="opts"></div>
+    <div id="fb"></div>
+    <button class="next" id="next" hidden>Continuar</button>
+    <p class="hint">Atalhos: teclas A a D (ou 1 a 4) para responder, Enter para continuar.</p>
+  </div>
+</main>
+
+<section class="band prog" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Seu progresso por tema</h2>
+    <div class="rows" id="rows"></div>
+    <div class="foot"><span id="wrongInfo">Nenhum erro guardado ainda.</span><button class="link" id="reset">Zerar progresso</button></div>
+    <p class="hint" style="margin-top:14px">Quer praticar de verdade? Os exercícios com base fictícia, projeto dbt e correção automática estão no
+      <a href="https://github.com/tavarestn/data-stack-trainer">repositório no GitHub</a>.</p>
+  </div>
+</section>
+
+<script src="questions.js"></script>
+<script>
+{
+const T = window.TOPICS, Q = window.QUESTIONS;
+const KEY = "treino-dados-v1";
+let saved = {stats:{}, wrong:[], best:0, xp:0};
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) saved = Object.assign(saved, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const L = "ABCD", ROUND = 10, STAGE = $("stage").innerHTML;
+let S = {topic:"Tudo", queue:[], i:0, order:[], picked:null, ok:0, streak:0};
+
+function build(topic) {
+  let ids = Q.map((q, i) => i);
+  if (topic === "Erros") ids = saved.wrong.filter(i => Q[i]);
+  else if (topic !== "Tudo") ids = ids.filter(i => Q[i][0] === topic);
+  S = {topic, queue: shuffle(ids).slice(0, ROUND), i:0, order:[], picked:null, ok:0, streak: S.streak || 0};
+  newOrder(); render();
+}
+function newOrder() { S.order = shuffle([0, 1, 2, 3]); S.picked = null; }
+function chips() {
+  let h = ["Tudo", ...T].map(t => `<button class="chip" aria-pressed="${S.topic === t}" data-t="${t}">${t}</button>`).join("");
+  if (saved.wrong.length) h += `<button class="chip rev" aria-pressed="${S.topic === "Erros"}" data-t="Erros">Revisar erros (${saved.wrong.length})</button>`;
+  $("chips").innerHTML = h;
+}
+function render() {
+  chips(); stats(); rows();
+  const st = $("stage");
+  if (!S.queue.length) { st.innerHTML = `<div class="done"><b>✓</b><p class="q">Nenhum erro para revisar.</p><p>Escolha um tema lá em cima para continuar treinando.</p></div>`; return; }
+  if (S.i >= S.queue.length) {
+    const msg = S.ok === S.queue.length ? "Rodada perfeita!" : S.ok >= S.queue.length * .7 ? "Mandou bem!" : "Bora de novo, repetição é o que fixa.";
+    st.innerHTML = `<div class="done"><b>${S.ok}/${S.queue.length}</b><p class="q">${msg}</p><p>Tema: ${esc(S.topic === "Erros" ? "Revisão de erros" : S.topic)}</p></div><button class="next" id="again">Nova rodada</button>`;
+    $("again").focus(); return;
+  }
+  if (!$("opts")) st.innerHTML = STAGE;
+  const q = Q[S.queue[S.i]];
+  $("qTopic").textContent = q[0];
+  $("qCount").textContent = `Pergunta ${S.i + 1} de ${S.queue.length}`;
+  $("prog").style.width = (S.i / S.queue.length * 100) + "%";
+  $("qText").innerHTML = fmt(q[1]);
+  $("opts").innerHTML = S.order.map((o, k) => {
+    let c = "";
+    if (S.picked !== null) c = o === 0 ? "right" : (k === S.picked ? "wrong" : "dim");
+    return `<button class="opt ${c}" data-k="${k}" ${S.picked !== null ? "disabled" : ""}><span class="k">${L[k]}</span><span>${fmt(q[2 + o])}</span></button>`;
+  }).join("");
+  if (S.picked === null) { $("fb").innerHTML = ""; $("next").hidden = true; }
+  else {
+    const good = S.order[S.picked] === 0, rk = S.order.indexOf(0);
+    $("fb").innerHTML = `<div class="fb ${good ? "good" : "bad"}" role="status"><h3>${good ? "Acertou!" : "Errou, mas faz parte."}</h3>${good ? "" : `<p class="ans">A certa era ${L[rk]}: ${fmt(q[2])}</p>`}<p>${fmt(q[6])}</p></div>`;
+    $("next").hidden = false;
+  }
+}
+function pick(k) {
+  if (S.picked !== null || S.i >= S.queue.length) return;
+  S.picked = k;
+  const id = S.queue[S.i], q = Q[id], good = S.order[k] === 0;
+  const s = saved.stats[q[0]] || (saved.stats[q[0]] = {ok:0, n:0});
+  s.n++;
+  if (good) { s.ok++; S.ok++; S.streak++; saved.xp += 10; saved.wrong = saved.wrong.filter(x => x !== id); if (S.streak > saved.best) saved.best = S.streak; }
+  else { S.streak = 0; if (!saved.wrong.includes(id)) saved.wrong.push(id); }
+  save(); render(); $("next").focus();
+}
+function next() { if (S.picked === null) return; S.i++; newOrder(); render(); }
+function stats() {
+  $("streak").textContent = S.streak; $("xp").textContent = saved.xp; $("best").textContent = saved.best;
+  $("stStreak").classList.toggle("hot", S.streak >= 3);
+}
+function rows() {
+  $("rows").innerHTML = T.map(t => {
+    const s = saved.stats[t] || {ok:0, n:0}, p = s.n ? Math.round(s.ok / s.n * 100) : 0;
+    return `<div class="row"><span>${t}</span><div class="bar"><i style="width:${p}%"></i></div><em>${s.n ? p + "%" : "—"}</em></div>`;
+  }).join("");
+  const n = saved.wrong.length;
+  $("wrongInfo").textContent = n ? `${n} pergunta${n > 1 ? "s" : ""} errada${n > 1 ? "s" : ""} guardada${n > 1 ? "s" : ""} para revisar.` : "Nenhum erro guardado ainda.";
+}
+let confirmReset = false;
+$("reset").onclick = () => {
+  if (!confirmReset) { confirmReset = true; $("reset").textContent = "Clique de novo para confirmar"; setTimeout(() => { confirmReset = false; $("reset").textContent = "Zerar progresso"; }, 4000); return; }
+  saved = {stats:{}, wrong:[], best:0, xp:0}; S.streak = 0; save(); confirmReset = false; $("reset").textContent = "Zerar progresso"; build("Tudo");
+};
+$("chips").onclick = e => { const b = e.target.closest(".chip"); if (b) build(b.dataset.t); };
+$("stage").addEventListener("click", e => {
+  const b = e.target.closest(".opt");
+  if (b) pick(+b.dataset.k); else if (e.target.closest("#next")) next(); else if (e.target.closest("#again")) build(S.topic);
+});
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase(), m = {a:0, b:1, c:2, d:3, "1":0, "2":1, "3":2, "4":3};
+  if (k in m && S.picked === null) pick(m[k]);
+  else if (k === "enter" && S.picked !== null && document.activeElement?.id !== "next") { e.preventDefault(); next(); }
+});
+build("Tudo");
+}
+</script>
+</body>
+</html>

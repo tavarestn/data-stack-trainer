@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_kyc__cases
+    description: Um caso por linha, sem duplicatas.
+    columns:
+      - name: case_id
+        tests: [unique, not_null]
+      - name: risk_level
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["LOW", "MEDIUM", "HIGH"]
+      - name: decision
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["APPROVE", "OFFBOARD", "RFI"]
+  - name: stg_kyc__events
+    columns:
+      - name: event_id
+        tests: [unique, not_null]
+      - name: case_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('stg_kyc__cases')
+                field: case_id
+  - name: stg_kyc__analysts
+    columns:
+      - name: analyst_id
+        tests: [unique, not_null]

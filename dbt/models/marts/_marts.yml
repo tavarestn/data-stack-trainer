@@ -1,0 +1,56 @@
+version: 2
+
+# O bloco `meta` é o que o Lightdash lê: dimensões e métricas definidas aqui, uma vez,
+# versionadas no Git. Todo painel que usar "Casos fechados" conta do mesmo jeito.
+models:
+  - name: fct_kyc_cases
+    description: Um caso de KYC por linha.
+    meta:
+      joins:
+        - join: dim_analysts
+          sql_on: ${fct_kyc_cases.analyst_id} = ${dim_analysts.analyst_id}
+    columns:
+      - name: case_id
+        tests: [unique, not_null]
+        meta:
+          metrics:
+            total_cases:
+              type: count_distinct
+              label: Total de casos
+      - name: is_closed
+        meta:
+          metrics:
+            closed_cases:
+              type: count_distinct
+              sql: "CASE WHEN ${is_closed} THEN ${case_id} END"
+              label: Casos fechados
+      - name: handling_hours
+        description: Horas entre abertura e decisão.
+        meta:
+          metrics:
+            median_handling_hours:
+              type: median
+              label: Mediana de horas por caso
+            p90_handling_hours:
+              type: percentile
+              percentile: 90
+              label: P90 de horas por caso
+      - name: decision
+        meta:
+          metrics:
+            offboard_rate:
+              type: number
+              sql: "COUNT_IF(${decision} = 'OFFBOARD') * 1.0 / NULLIF(COUNT_IF(${is_closed}), 0)"
+              format: percent
+              label: Taxa de offboarding
+      - name: risk_level
+      - name: customer_country
+      - name: created_at
+        meta:
+          dimension:
+            time_intervals: [DAY, WEEK, MONTH]
+  - name: dim_analysts
+    columns:
+      - name: analyst_id
+        tests: [unique, not_null]
+      - name: team

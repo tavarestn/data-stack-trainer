@@ -1,0 +1,9 @@
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+*.duckdb
+*.duckdb.wal
+__pycache__/
+.pytest_cache/
+exercicios/respostas/*.sql
+dbt/.user.yml

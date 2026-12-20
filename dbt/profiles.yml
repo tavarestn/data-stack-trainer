@@ -1,0 +1,7 @@
+treino_kyc:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('TREINO_DB', 'treino.duckdb') }}"
+      threads: 2

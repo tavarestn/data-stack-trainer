@@ -1,0 +1,25 @@
+name: treino_kyc
+version: "1.0.0"
+config-version: 2
+profile: treino_kyc
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+seeds:
+  treino_kyc:
+    +schema: raw
+    # o dado cru chega como texto, como num sistema de verdade
+    raw_kyc_cases:
+      +column_types: {created_at: varchar, closed_at: varchar, _loaded_at: varchar}
+    raw_kyc_events:
+      +column_types: {event_at: varchar}
+
+models:
+  treino_kyc:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts

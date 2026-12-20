@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: kyc
+    description: Dado cru do sistema de casos (fictício), carregado como texto.
+    schema: main_raw
+    tables:
+      - name: raw_kyc_cases
+        description: Uma linha por carga de caso. Pode ter duplicatas.
+      - name: raw_kyc_events
+        description: Uma linha por evento do caso.
+      - name: raw_analysts
+        description: Cadastro de analistas.
